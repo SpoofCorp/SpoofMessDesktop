@@ -56,6 +56,12 @@ public partial class SettingsViewModel(
     }
 
     [RelayCommand]
+    private void StickerPack()
+    {
+        _navigationService.SetStickerPackViewModel(this);
+    }
+
+    [RelayCommand]
     private async Task SetAvatar()
     {
         await _userAvatarService.Set(_appLifeCycleService.AppCancellationToken);

@@ -64,6 +64,8 @@ public interface INavigationService : IAsyncInitializable
 
     public void SetDesignViewModel(IPlacementViewModel owner);
 
+    public void SetStickerPackViewModel(IPlacementViewModel owner);
+
     public void SetChatMemberCard(IPlacementViewModel owner, ChatUser chatUser);
 
     public Task SetChatInfoViewModel(IPlacementViewModel owner, Chat chat, CancellationToken cancellationToken = default);

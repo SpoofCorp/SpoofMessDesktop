@@ -1,7 +1,9 @@
 ﻿using CommonObjects.Requests.Changes;
 using CommonObjects.Responses;
 using CommunityToolkit.Mvvm.ComponentModel;
+using SpoofMess.Models.API;
 using SpoofMess.Models.UpdateModels;
+using System.Collections.ObjectModel;
 using System.Text.Json.Serialization;
 
 namespace SpoofMess.Models;
@@ -30,6 +32,8 @@ public partial class UserInfo : ObservableObject
     [ObservableProperty]
     public partial string EditedName { get; set; } = string.Empty;
 
+    public ObservableCollection<StickerPack> StickerPacks { get; set; } = [];
+
     public UserAuthorizeResponse? Authorize { get; set; }
 
     public User User { get; set; } = new();
@@ -44,6 +48,9 @@ public partial class UserInfo : ObservableObject
         InviteMe = userInfoUpdateModel.InviteMe ?? InviteMe;
         MonthsBeforeDelete = userInfoUpdateModel.MonthsBeforeDelete ?? MonthsBeforeDelete;
         EditedName = userInfoUpdateModel.EditedName ?? User.Name ?? string.Empty;
+        if (userInfoUpdateModel.StickerPacks is not null)
+            foreach (StickerPack stickerPack in userInfoUpdateModel.StickerPacks)
+                StickerPacks.Add(stickerPack);
         if (userInfoUpdateModel.UserUpdateModel is not null)
             User.Update(userInfoUpdateModel.UserUpdateModel);
         return hash != GetHashCode();
@@ -59,6 +66,7 @@ public partial class UserInfo : ObservableObject
         ForwardMessage = userInfo.ForwardMessage;
         InviteMe = userInfo.InviteMe;
         MonthsBeforeDelete = userInfo.MonthsBeforeDelete;
+        StickerPacks = userInfo.StickerPacks;
     }
 
     public bool Change(UserInfo edit, out ChangeUserSettingsRequest request)

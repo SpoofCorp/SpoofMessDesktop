@@ -5,7 +5,9 @@ namespace SpoofMess.Setters;
 
 public static class UserSetter
 {
-    public static User Set(this UserDTO userDTO) =>
+    extension(UserDTO userDTO)
+    {
+        public User Set() =>
         new()
         {
             Avatar = new()
@@ -15,4 +17,5 @@ public static class UserSetter
             Login = userDTO.Login,
             Name = userDTO.Name,
         };
+    }
 }

@@ -166,6 +166,9 @@ public class NavigationService(
     public void SetDesignViewModel(IPlacementViewModel owner) =>
         SetAdditionalViewModel<DesingViewModel>(owner);
 
+    public void SetStickerPackViewModel(IPlacementViewModel owner) =>
+        SetAdditionalViewModel<StickerPackViewModel>(owner);
+
     public void SetChatSettingsViewModel(IPlacementViewModel owner, Chat selectedChat)
     {
         ChatSettingsViewModel viewModel = GetAdditionalViewModel<ChatSettingsViewModel>(owner);

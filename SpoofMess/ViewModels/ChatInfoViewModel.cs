@@ -29,7 +29,7 @@ public partial class ChatInfoViewModel(
             _appLifeCycleService.AppCancellationToken
         );
         if (!result.Success)
-            _notificationService.ShowError(result.Error);
+            _notificationService.ShowError(result);
     }
 
     [RelayCommand]

@@ -1,4 +1,6 @@
 ﻿using CommonObjects.Responses;
+using SpoofMess.Models.API;
+using System.Collections.ObjectModel;
 using System.Globalization;
 
 namespace SpoofMess.Models.UpdateModels;
@@ -25,5 +27,6 @@ public record class UserInfoUpdateModel(
     AudioInDevice? AudioInDevice = null,
     UserAuthorizeResponse? Authorize = null,
     SessionSettings? SessionSettings = null,
-    UserUpdateModel? UserUpdateModel = null
+    UserUpdateModel? UserUpdateModel = null,
+    ObservableCollection<StickerPack>? StickerPacks = null
 );

@@ -98,7 +98,7 @@ internal class AttachmentService(
     {
         ObjectViewModel fileView = GetViewModel(file);
         ObjectViewModel? vm = message.Attachments.FirstOrDefault(x => x.GetType() == fileView.GetType());
-
+        file.Position = message.Attachments.Sum(x => x.Files.Count) + 1;
         if (message is EditMessageModel editMessage)
             editMessage.NewAttachments.Add(new(true, file));
         if (vm is not null)

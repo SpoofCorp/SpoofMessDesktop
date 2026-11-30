@@ -58,7 +58,7 @@ public class ChatAvatarService(
                 Path = fileResult.Body.Path
             };
         else
-            _notificationService.ShowError(result.Error);
+            _notificationService.ShowError(result);
 
         return result;
     }

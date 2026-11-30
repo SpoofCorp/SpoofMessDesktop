@@ -9,7 +9,9 @@ namespace SpoofMess.Setters;
 
 public static class MessageSetter
 {
-    public static MessageModel Set(this MessageDTO message) =>
+    extension(MessageDTO message)
+    {
+        public MessageModel Set() =>
         new()
         {
             Id = message.Id,
@@ -22,14 +24,32 @@ public static class MessageSetter
                 Name = message.SenderName,
             }
         };
-    public static CreateMessageRequest Set(this MessageModel message, List<Attachment> attachments) =>
+    }
+
+    extension(MessageModel message)
+    {
+        public CreateMessageRequest Set(List<Attachment> attachments) =>
         new()
         {
             ChatId = message.ChatId,
             Text = message.Text ?? "",
             Attachments = attachments,
         };
-    public static EditMessageRequest SetEdit(this EditMessageModel message, List<CommonObjects.Responses.EditAttachment> newAttachments) =>
+
+        public EditMessageModel GetEdit() =>
+            new()
+            {
+                Id = message.Id,
+                ChatId = message.ChatId,
+                Text = message.Text ?? "",
+                OldText = message.Text ?? "",
+                Attachments = [.. message.Attachments],
+            };
+    }
+
+    extension(EditMessageModel message)
+    {
+        public EditMessageRequest SetEdit(List<CommonObjects.Responses.EditAttachment> newAttachments) =>
         new()
         {
             Id = message.Id,
@@ -37,24 +57,18 @@ public static class MessageSetter
             Text = message.OldText == message.Text ? null : (message.Text ?? string.Empty),
             Attachments = newAttachments,
         };
+    }
 
-    public static EditMessageModel GetEdit(this MessageModel message) =>
-        new()
-        {
-            Id = message.Id,
-            ChatId = message.ChatId,
-            Text = message.Text ?? "",
-            OldText = message.Text ?? "",
-            Attachments = [.. message.Attachments.GetNewObjectViewModels()],
-        };
-
-    private static ObservableCollection<ObjectViewModel> GetNewObjectViewModels(this ObservableCollection<ObjectViewModel> objectViewModels)
+    extension(ObservableCollection<ObjectViewModel> objectViewModels)
     {
-        ObservableCollection<ObjectViewModel> result = [];
-        foreach (ObjectViewModel objectViewModel in objectViewModels)
+        private ObservableCollection<ObjectViewModel> GetNewObjectViewModels()
         {
-            result.Add(objectViewModel.Clone());
+            ObservableCollection<ObjectViewModel> result = [];
+            foreach (ObjectViewModel objectViewModel in objectViewModels)
+            {
+                result.Add(objectViewModel.Clone());
+            }
+            return result;
         }
-        return result;
     }
 }

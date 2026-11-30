@@ -50,7 +50,7 @@
         </Rectangle>
         <Grid HorizontalAlignment="Center" VerticalAlignment="Center" Tag="{Binding AdditionalViewModel, ElementName=ModalViewElement, Mode=TwoWay}" MouseDown="Border_MouseDown" Background="Transparent">
             <Border Style="{DynamicResource CardBorder}" CornerRadius="10" Margin="0"/>
-            <Border MinWidth="300" x:Name="Container" MouseDown="ContentPresenter_MouseDown" Padding="0" Background="{DynamicResource Third}" CornerRadius="{DynamicResource CardBorderRadius}">
+            <Border MinWidth="300" x:Name="Container" MouseDown="ContentPresenter_MouseDown" Padding="0" Background="{DynamicResource Second}" CornerRadius="{DynamicResource CardBorderRadius}">
                 <ContentPresenter MouseDown="ContentPresenter_MouseDown" Content="{Binding AdditionalViewModel, ElementName=ModalViewElement}"/>
             </Border>
         </Grid>

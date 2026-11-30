@@ -39,8 +39,11 @@ public class AuthService(
     public async Task<Result> Initialize(CancellationToken cancellationToken = default)
     {
         Result<UserInfo> userInfo = await _fileService.GetFromFile<UserInfo>(BackupSessionDataPath, cancellationToken);
+        Result<AppSessionSettings> appSessionSettings = await _fileService.GetFromFile<AppSessionSettings>(BackupAppSessionSettingsPath, cancellationToken);
         if (userInfo)
             UserInfo.Init(userInfo.Body!);
+        if (appSessionSettings)
+            _appSessionSettings.Init(appSessionSettings.Body!);
         if (UserInfo.Authorize is null)
             return Result.ErrorResult("Empty authorize data");
         return await Update(cancellationToken);

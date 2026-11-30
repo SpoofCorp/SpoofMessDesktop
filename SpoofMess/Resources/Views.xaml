@@ -8,6 +8,7 @@
                     xmlns:filevm="clr-namespace:SpoofMess.ViewModels.FileViewModels"
                     xmlns:root="clr-namespace:SpoofMess"
                     xmlns:uc="clr-namespace:SpoofMess.ViewElements">
+
     <ve:VolumeToGeomConverter x:Key="VolumeToGeomConverter"/>
     
     <DataTemplate DataType="{x:Type notificationViewModel:MusicNotification}">
@@ -226,6 +227,7 @@
                         <ve:FunctionButton Text="{DynamicResource Advanced}" Icon="🌡️" Alignment="Stretch" Command="{Binding AdvancedCommand}"/>
                         <ve:FunctionButton Text="{DynamicResource Language}" Icon="🈵" Alignment="Stretch" Command="{Binding LanguageCommand}"/>
                         <ve:FunctionButton Text="{DynamicResource Design}" Icon="🖼️" Alignment="Stretch" Command="{Binding DesignCommand}"/>
+                        <ve:FunctionButton Text="{DynamicResource StickerPack}" Icon="🗄️" Alignment="Stretch" Command="{Binding StickerPackCommand}"/>
                     </StackPanel>
                 </ContentControl>
             </Grid>
@@ -894,6 +896,44 @@
                 </DataTemplate>
             </ItemsControl.ItemTemplate>
         </ItemsControl>
+    </DataTemplate>
+
+    <DataTemplate DataType="{x:Type st:StickerPackViewModel}">
+        <Grid RowDefinitions="auto 5 auto 10 auto">
+            <ContentControl Style="{StaticResource HeaderCardBlock}">
+                <DockPanel>
+                    <Button Width="30" Height="30" FontSize="18" Margin="0 0 5 0" Style="{DynamicResource MinimalButton}" Content="⬅️" DockPanel.Dock="Left" Command="{Binding CloseCommand}"/>
+                    <TextBlock Text="{DynamicResource Advanced}" Style="{DynamicResource PrimaryText}" FontSize="25" FontWeight="Bold" HorizontalAlignment="Left"/>
+                </DockPanel>
+            </ContentControl>
+            <ContentControl Grid.Row="2" Style="{StaticResource CardBlock}">
+                <StackPanel Margin="7">
+                    <Button Style="{StaticResource BaseFunctionButton}" Content="Create" Command="{Binding CreateCommand}"/>
+                </StackPanel>
+            </ContentControl>
+            <ContentControl Grid.Row="4" Style="{StaticResource CardBlock}">
+                <StackPanel Margin="7">
+                    <ItemsControl ItemsSource="{Binding UserInfo.StickerPacks}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Grid>
+                                    <TextBlock Text="{Binding Key}"/>
+                                    <ItemsControl ItemsSource="{Binding Stickers}">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <Grid>
+                                                    <TextBlock Text="{Binding Key}"/>
+                                                </Grid>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </ContentControl>
+        </Grid>
     </DataTemplate>
 
     <DataTemplate DataType="{x:Type st:AdvancedViewModel}">

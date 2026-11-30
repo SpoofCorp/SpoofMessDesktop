@@ -1,10 +1,13 @@
 ﻿using AdditionalHelpers.ServiceRealizations;
 using AdditionalHelpers.Services;
+using CommonObjects.Results;
 using Microsoft.Extensions.DependencyInjection;
 using SpoofFileParser;
 using SpoofFileParser.FileMetadataParser;
 using SpoofFileParser.FileMetadataParser.Audio;
 using SpoofMess.Models;
+using SpoofMess.Models.API;
+using SpoofMess.Models.HttpClientExtensions;
 using SpoofMess.ServiceRealizations;
 using SpoofMess.ServiceRealizations.Api;
 using SpoofMess.ServiceRealizations.Models;
@@ -18,8 +21,6 @@ using SpoofMess.ViewModels.Settings;
 using SpoofMess.Views;
 using System.IO;
 using System.Windows;
-using SpoofMess.Models.HttpClientExtensions;
-using CommonObjects.Results;
 
 namespace SpoofMess;
 
@@ -60,6 +61,7 @@ public partial class App : Application
         services.AddSSSCustomApi<IChatApiService, ChatApiService>();
         services.AddSSSCustomApi<IChatUserApiService, ChatUserApiService>();
         services.AddSSSCustomApi<IUserApiService, UserApiService>();
+        services.AddSSSCustomApi<IStickerPackApiService, StickerPackApiService>();
         services.AddSMSCustomApi<IAttachmentApiService, AttachmentApiService>();
         services.AddSMSCustomApi<IMessageApiService, MessageApiService>();
 
@@ -129,6 +131,7 @@ public partial class App : Application
         services.AddTransient<MainViewModel>();
         services.AddTransient<LanguageViewModel>();
         services.AddTransient<DesingViewModel>();
+        services.AddTransient<StickerPackViewModel>();
         services.AddTransient<AuthorizationViewModel>();
         services.AddTransient<ChatInfoViewModel>();
         services.AddTransient<ProfileViewModel>();

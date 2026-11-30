@@ -7,6 +7,7 @@
     <sys:String x:Key="Info">Ақпарат</sys:String>
     <sys:String x:Key="Settings">Баптаулар</sys:String>
     <sys:String x:Key="Profile">Профиль</sys:String>
+    <sys:String x:Key="StickerPack">Стикер топтамалары</sys:String>
     <sys:String x:Key="NewGroup">Жаңа топ</sys:String>
     <sys:String x:Key="Language">Тіл</sys:String>
     <sys:String x:Key="PrivacySecurity">Құпиялылық және қауіпсіздік</sys:String>

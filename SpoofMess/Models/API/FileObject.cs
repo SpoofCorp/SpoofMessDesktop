@@ -20,6 +20,8 @@ public partial class FileObject : ObservableObject
     public partial long Size { get; set; }
     [ObservableProperty]
     public partial short ExtensionId { get; set; }
+    [ObservableProperty]
+    public partial int Position { get; set; }
 
     [ObservableProperty]
     public partial byte[] Thumbnail { get; set; } = [];
@@ -27,6 +29,16 @@ public partial class FileObject : ObservableObject
     [ObservableProperty]
     [JsonIgnore]
     public partial string PrettySize { get; set; } = string.Empty;
+    public string Icon => Category switch
+    {
+        FileCategory.Video => "🎥",
+        FileCategory.Image => "🖼️",
+        FileCategory.File => "📄",
+        FileCategory.Audio => "🎶",
+        FileCategory.VoiceMessage => "🎤",
+        FileCategory.VideoMessage => "🎥",
+        _ => "📁"
+    };
 
     public byte[]? Id;
 

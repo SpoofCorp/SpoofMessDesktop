@@ -71,8 +71,8 @@ public class NotificationService(AppSessionSettings appSessionSettings, CentralV
         ShowToast(new(text, Enums.NotificationType.Info));
 
     public void ShowError(Result error) =>
-        ShowError(error.Error ?? error.Message);
+        ShowError(error.Message ?? "");
 
     public void ShowError<T>(Result<T> error) =>
-        ShowError(error.Error ?? error.Message);
+        ShowError(error.Message ?? "");
 }

@@ -7,6 +7,7 @@
     <sys:String x:Key="Info">Info</sys:String>
     <sys:String x:Key="Settings">Settings</sys:String>
     <sys:String x:Key="Profile">Profile</sys:String>
+    <sys:String x:Key="StickerPack">Sticker packs</sys:String>
     <sys:String x:Key="NewGroup">New group</sys:String>
     <sys:String x:Key="Language">Language</sys:String>
     <sys:String x:Key="PrivacySecurity">Privacy and security</sys:String>
